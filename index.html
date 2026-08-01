@@ -1,70 +1,675 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio – Growth Strategy Projects</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { border-bottom: 2px solid #333; padding-bottom: 6px; }
-    .project { margin: 30px 0; padding: 20px; background: #f9f9f9; border-radius: 8px; }
-    a { color: #0066cc; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .label { font-weight: bold; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khosi Siphugu — Growth, Data & Product Portfolio</title>
+<meta name="description" content="Selected work by Khosi Siphugu across growth strategy, data & AI pipelines, product engineering, and automation. Eleven projects, with context on what each one solved and what it's built on.">
+<meta property="og:title" content="Khosi Siphugu — Growth, Data & Product Portfolio">
+<meta property="og:description" content="Eleven projects across growth strategy, data pipelines, shipped product, and automation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Tokens — extended from the design system used across the
+   linked project sites, so the index reads as part of the work.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --ink:#0b1220;
+  --ink-2:#111a2b;
+  --ink-3:#18243a;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --fg:#eaf0f7;
+  --fg-dim:#9fb0c6;
+  --fg-mute:#6b7d97;
+  --emerald:#34d399;
+  --emerald-deep:#0f9d68;
+  --gold:#f5c451;
+  --sky:#5aa9ff;
+  --rose:#fb7185;
+  --violet:#b79cff;
+  --radius:16px;
+  --radius-lg:22px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.6);
+  --maxw:1200px;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Fraunces","Georgia",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+/* `display:flex` on .card would otherwise beat the [hidden] attribute and the filter
+   would change pill state without hiding anything. */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--ink);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(52,211,153,.13), transparent 60%),
+    radial-gradient(760px 480px at 88% 4%, rgba(90,169,255,.10), transparent 62%),
+    radial-gradient(900px 700px at 50% 108%, rgba(183,156,255,.07), transparent 60%);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ── Nav ───────────────────────────────────────────────────── */
+.nav{
+  position:sticky; top:0; z-index:60;
+  background:rgba(11,18,32,.78);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;text-decoration:none}
+.brand .pip{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--fg-mute);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+.nav-links a{color:var(--fg-dim);text-decoration:none;transition:color .18s}
+.nav-links a:hover{color:var(--fg)}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.hero{padding:86px 0 56px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--emerald);font-weight:600;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--emerald);opacity:.6}
+h1{
+  font-family:var(--serif);
+  font-size:clamp(44px,7vw,86px);
+  line-height:1.02; letter-spacing:-.02em;
+  margin:0 0 24px; font-weight:600;
+}
+.lede{
+  font-size:clamp(17px,2.1vw,21px);
+  color:var(--fg-dim); max-width:66ch; margin:0 0 20px;
+}
+.lede em{color:var(--fg);font-style:normal}
+.lede .g{color:var(--emerald)} .lede .y{color:var(--gold)} .lede .b{color:var(--sky)} .lede .v{color:var(--violet)}
+.note{font-size:15px;color:var(--fg-mute);max-width:62ch;margin:0 0 42px}
+
+.stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);padding-top:26px}
+.stat{padding-right:44px;margin-right:44px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+.stat span{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-mute)}
+
+/* ── Filter bar ────────────────────────────────────────────── */
+.filters{
+  position:sticky; top:61px; z-index:50;
+  background:rgba(11,18,32,.86); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:14px 0; margin-bottom:8px;
+}
+.filters-in{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.filters .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-mute);margin-right:6px}
+.pill{
+  font:inherit; font-size:13.5px; font-weight:500;
+  color:var(--fg-dim); background:transparent;
+  border:1px solid var(--line-2); border-radius:999px;
+  padding:7px 15px; cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.pill:hover{color:var(--fg);border-color:rgba(255,255,255,.3)}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg);font-weight:600}
+.pill:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+
+/* ── Track sections ────────────────────────────────────────── */
+.track{padding:66px 0 10px;border-top:1px solid var(--line)}
+.track:first-of-type{border-top:0}
+.track-head{max-width:70ch;margin-bottom:38px}
+.track-tag{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;margin-bottom:14px;
+}
+.track-tag .dot{width:7px;height:7px;border-radius:50%}
+.t-growth .track-tag{color:var(--emerald)}   .t-growth .dot{background:var(--emerald)}
+.t-data .track-tag{color:var(--sky)}         .t-data .dot{background:var(--sky)}
+.t-product .track-tag{color:var(--gold)}     .t-product .dot{background:var(--gold)}
+.t-auto .track-tag{color:var(--violet)}      .t-auto .dot{background:var(--violet)}
+.track h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-.015em;margin:0 0 14px;line-height:1.12}
+.track-head p{color:var(--fg-dim);margin:0;font-size:16.5px}
+
+/* ── Grid + cards ──────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.card{
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:border-color .22s, transform .22s, box-shadow .22s;
+}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.card.wide{grid-column:1 / -1}
+
+.media{position:relative;display:block;background:var(--ink-2);border-bottom:1px solid var(--line);overflow:hidden}
+.media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .5s ease}
+/* Full-bleed cards get a shallower crop so the image frames the card instead of swamping it. */
+.card.wide .media img{aspect-ratio:21/9}
+/* Wide dashboard captures lose their edges under `cover` — frame them instead. */
+.media img.contain{object-fit:contain;object-position:center;background:#eef0f4}
+.card:hover .media img{transform:scale(1.022)}
+.media figcaption{
+  font-size:12px;color:var(--fg-mute);padding:9px 18px;
+  border-top:1px solid var(--line);background:rgba(0,0,0,.22);
+}
+.badge{
+  position:absolute;top:14px;right:14px;z-index:2;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(11,18,32,.82);backdrop-filter:blur(6px);
+  border:1px solid var(--line-2);
+}
+.badge.live{color:var(--emerald);border-color:rgba(52,211,153,.45)}
+.badge.priv{color:var(--gold);border-color:rgba(245,196,81,.42)}
+
+/* Schematic — stands in for a screenshot on private, data-sensitive systems */
+.schematic{
+  aspect-ratio:16/10; padding:26px 24px;
+  display:flex;flex-direction:column;justify-content:center;gap:9px;
+  background:
+    linear-gradient(180deg,rgba(90,169,255,.07),transparent),
+    repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(255,255,255,.028) 27px,rgba(255,255,255,.028) 28px);
+  border-bottom:1px solid var(--line);position:relative;
+}
+.schematic .sc-lbl{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fg-mute);margin-bottom:6px;
+}
+.sc-row{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:12.5px;color:var(--fg-dim)}
+.sc-row .n{
+  flex:1;padding:8px 13px;border:1px solid var(--line-2);border-radius:9px;
+  background:rgba(11,18,32,.55);color:var(--fg);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.sc-row .n.acc{border-color:rgba(90,169,255,.42);color:var(--sky)}
+.sc-row .n.acc2{border-color:rgba(183,156,255,.42);color:var(--violet)}
+.sc-row .n.acc3{border-color:rgba(52,211,153,.42);color:var(--emerald)}
+.sc-arrow{color:var(--fg-mute);font-size:14px;padding-left:6px}
+
+.body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.kicker{
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--fg-mute);font-weight:600;margin-bottom:13px;
+}
+.kicker .sep{opacity:.4}
+.card h3{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.012em;margin:0 0 10px;line-height:1.16}
+.summary{font-size:16px;color:var(--fg);margin:0 0 14px;font-weight:500}
+.ctx{font-size:15px;color:var(--fg-dim);margin:0 0 18px}
+.ctx + .ctx{margin-top:-6px}
+.ctx strong{color:var(--fg);font-weight:600}
+
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 20px}
+.chips li{
+  font-size:11.5px;color:var(--fg-dim);
+  border:1px solid var(--line);border-radius:6px;
+  padding:4px 9px;background:rgba(255,255,255,.028);
+}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  padding:9px 16px;border-radius:9px;
+  border:1px solid var(--line-2);color:var(--fg);
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.32)}
+.btn:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+.btn.primary{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.btn.primary:hover{background:#fff;transform:translateY(-1px)}
+.btn .ar{transition:transform .18s}
+.btn:hover .ar{transform:translate(2px,-2px)}
+.locked{
+  font-size:12.5px;color:var(--fg-mute);display:inline-flex;align-items:center;gap:8px;
+  border:1px dashed var(--line-2);border-radius:9px;padding:9px 14px;
+}
+
+.empty{display:none;padding:60px 0 20px;color:var(--fg-mute);font-size:16px}
+
+/* ── Closing ───────────────────────────────────────────────── */
+.about{padding:90px 0;border-top:1px solid var(--line);margin-top:80px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,38px);font-weight:600;margin:0 0 18px;letter-spacing:-.015em}
+.about p{color:var(--fg-dim);font-size:16.5px;margin:0 0 16px;max-width:56ch}
+.contact-list{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:2px}
+.contact-list li{border-top:1px solid var(--line)}
+.contact-list a{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:16px 2px;text-decoration:none;color:var(--fg-dim);
+  font-size:15px;transition:color .18s,padding .18s;
+}
+.contact-list a:hover{color:var(--fg);padding-left:8px}
+.contact-list .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-mute)}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--fg-mute);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding:60px 0 44px}
+  .nav-links{display:none}
+  .stat{padding-right:26px;margin-right:26px}
+  .filters{top:57px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .nav-in{padding:12px 18px}
+  .stats{gap:20px}
+  .stat{border-right:0;padding-right:0;margin-right:0;min-width:38%}
+  .body{padding:22px 20px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  .card:hover{transform:none}
+  .card:hover .media img{transform:none}
+}
+</style>
 </head>
 <body>
 
-  <h1>📁 Portfolio – Growth Marketing Projects</h1>
-  <p><em>Click each link to view the live project.</em></p>
-
-  <!-- PROJECT 1: Seneca Growth OS -->
-  <div class="project">
-    <h2>🔹 Seneca Growth OS</h2>
-    <p><span class="label">Link:</span> 
-      <a href="https://khosisiphugu98.github.io/seneca-growth-os/" target="_blank">
-        https://khosisiphugu98.github.io/seneca-growth-os/
-      </a>
-    </p>
-    <p><span class="label">Brief description:</span><br>
-      A Growth Operating System proposal that turns a high-performing demand‑capture engine into a closed‑pipeline machine. 
-      It outlines AI‑led lead enrichment, scoring, segmented nurture flows, and a context‑rich sales handoff — all built on 
-      GoHighLevel — with the goal of moving from raw leads to qualified sales conversations and full‑funnel attribution.
-    </p>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="pip" aria-hidden="true"></span>
+      <span>Khosi Siphugu<small>Selected work</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#growth">Growth</a>
+      <a href="#data">Data &amp; AI</a>
+      <a href="#product">Product</a>
+      <a href="#automation">Automation</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
+</nav>
 
-  <!-- PROJECT 2: Seneca Growth Plan -->
-  <div class="project">
-    <h2>🔹 Seneca Growth Plan</h2>
-    <p><span class="label">Link:</span> 
-      <a href="https://khosisiphugu98.github.io/seneca-growth-plan/" target="_blank">
-        https://khosisiphugu98.github.io/seneca-growth-plan/
-      </a>
-    </p>
-    <p><span class="label">Brief description:</span><br>
-      A tactical growth playbook that expands on the OS with a detailed partnerships engine, demand‑creation framework 
-      (capture, create, amplify), and a complete measurement data model. It shows how every channel — partners, SEO, paid, 
-      social, email — feeds into one attribution spine so budget follows evidence, not the loudest channel.
-    </p>
+<header class="hero wrap" id="top">
+  <div class="eyebrow">Portfolio · 2026</div>
+  <h1>I work at the seam<br>between growth and&nbsp;engineering.</h1>
+  <p class="lede">
+    Most of what I build starts as a <em>commercial</em> problem and ends as something running in production.
+    That covers four kinds of work: <span class="g">growth&nbsp;strategy</span>,
+    <span class="b">data&nbsp;&amp;&nbsp;AI&nbsp;pipelines</span>,
+    <span class="y">product&nbsp;engineering</span>, and
+    <span class="v">automation</span>.
+  </p>
+  <p class="note">
+    Every project below says who it was built for, what problem it solved, and what it's made of —
+    so this should make sense to you even if we've never spoken. Live projects are clickable;
+    private client systems are described in full instead.
+  </p>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>Projects</span></div>
+    <div class="stat"><b>4</b><span>Disciplines</span></div>
+    <div class="stat"><b>6</b><span>Live &amp; clickable</span></div>
+    <div class="stat"><b>5</b><span>Private — on request</span></div>
   </div>
+</header>
 
-  <!-- PROJECT 3: Sunnyside Dental Studio Growth Plan -->
-  <div class="project">
-    <h2>🔹 Sunnyside Dental Studio – 90‑Day Growth Plan</h2>
-    <p><span class="label">Link:</span> 
-      <a href="https://khosisiphugu98.github.io/sunnysidedentalstudio/" target="_blank">
-        https://khosisiphugu98.github.io/sunnysidedentalstudio/
-      </a>
-    </p>
-    <p><span class="label">Brief description:</span><br>
-      A comprehensive 90‑day digital growth roadmap for a dental practice — covering website modernization, Google Business 
-      Profile optimization, local SEO, an automated review‑generation system (email/SMS), POPIA & HPCSA compliance, GA4 
-      setup, and a phased execution plan from foundation to visibility to conversion.
-    </p>
+<div class="filters">
+  <div class="wrap filters-in" role="group" aria-label="Filter projects by discipline">
+    <span class="lbl">Filter</span>
+    <button class="pill" data-filter="all" aria-pressed="true">All work</button>
+    <button class="pill" data-filter="growth" aria-pressed="false">Growth &amp; strategy</button>
+    <button class="pill" data-filter="data" aria-pressed="false">Data &amp; AI</button>
+    <button class="pill" data-filter="product" aria-pressed="false">Product engineering</button>
+    <button class="pill" data-filter="auto" aria-pressed="false">Automation</button>
   </div>
+</div>
 
-  <hr>
-  <p style="font-size: 0.9em; color: #555;">More projects in progress.</p>
+<main class="wrap">
+
+<!-- ══════════════ GROWTH ══════════════ -->
+<section class="track t-growth" id="growth" data-track="growth">
+  <div class="track-head">
+    <div class="track-tag"><span class="dot"></span>Growth &amp; Strategy</div>
+    <h2>Positioning, channels, and the numbers that justify them</h2>
+    <p>These are the documents I use to argue for a plan. I build them as interactive sites rather than slide decks, so the reasoning stays attached to the numbers and a sceptical reader can jump straight to the part they doubt.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-tracks="growth">
+      <a class="media" href="https://khosisiphugu98.github.io/seneca-growth-os/" target="_blank" rel="noopener">
+        <span class="badge live">Live</span>
+        <img loading="lazy" src="assets/growth-os.jpg" alt="Seneca Growth OS title screen — dark editorial layout reading 'Compounding a best-in-class demand-capture engine into a systematic pipeline machine'.">
+      </a>
+      <div class="body">
+        <div class="kicker"><span>Growth strategy</span><span class="sep">·</span><span>Proposal</span></div>
+        <h3>Seneca Growth OS</h3>
+        <p class="summary">A growth operating system for a US cost-segregation firm.</p>
+        <p class="ctx">Seneca Cost Segregation had a strong demand-capture engine and no systematic way to convert what it captured. This is the proposal I built for their Growth Marketer role: a closed loop from first touch to qualified sales conversation — AI-led lead enrichment, fit scoring, segmented nurture flows, and a context-rich handoff to sales, all built on GoHighLevel.</p>
+        <p class="ctx">Twelve linked sections rather than a deck, so each claim sits next to the reasoning behind it. It also ships a working AI build — <strong>Sallie</strong> — that demonstrates the enrichment layer instead of describing it.</p>
+        <ul class="chips"><li>Growth strategy</li><li>GoHighLevel</li><li>Lifecycle marketing</li><li>Lead scoring</li><li>Full-funnel attribution</li></ul>
+        <div class="links"><a class="btn primary" href="https://khosisiphugu98.github.io/seneca-growth-os/" target="_blank" rel="noopener">View live <span class="ar">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="growth">
+      <a class="media" href="https://khosisiphugu98.github.io/seneca-growth-plan/" target="_blank" rel="noopener">
+        <span class="badge live">Live</span>
+        <img loading="lazy" src="assets/growth-plan.jpg" alt="Seneca Growth Plan — tactical playbook covering partnerships, demand creation and measurement.">
+      </a>
+      <div class="body">
+        <div class="kicker"><span>Growth strategy</span><span class="sep">·</span><span>Proposal</span></div>
+        <h3>Seneca Growth Plan</h3>
+        <p class="summary">The tactical layer underneath the Growth OS.</p>
+        <p class="ctx">Where the OS sets the thesis, this sets the mechanics: a partnerships engine, a demand-creation framework split across capture / create / amplify, and a complete measurement data model.</p>
+        <p class="ctx">The spine of it is attribution. Every channel — partners, SEO, paid, social, email — reports into one model, so budget decisions follow evidence rather than whichever channel is loudest in the room. Written for a reader who will push back: assumptions are labelled as assumptions.</p>
+        <ul class="chips"><li>Partnerships</li><li>Demand generation</li><li>Attribution modelling</li><li>GA4</li><li>Channel mix</li></ul>
+        <div class="links"><a class="btn primary" href="https://khosisiphugu98.github.io/seneca-growth-plan/" target="_blank" rel="noopener">View live <span class="ar">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="growth data">
+      <a class="media" href="https://khosisiphugu98.github.io/seneca-enrichment-pipeline/" target="_blank" rel="noopener">
+        <span class="badge live">Live</span>
+        <img loading="lazy" src="assets/enrichment.jpg" alt="The Enrichment Pipeline — a step-by-step walkthrough of how a raw lead becomes a scored, enriched record.">
+      </a>
+      <div class="body">
+        <div class="kicker"><span>Growth</span><span class="sep">·</span><span>Data</span><span class="sep">·</span><span>Live demo</span></div>
+        <h3>Lead Enrichment Pipeline</h3>
+        <p class="summary">How a raw inbound lead becomes a scored, routable record.</p>
+        <p class="ctx">A step-by-step walkthrough of the mechanism sitting underneath the Growth OS — what gets looked up, in what order, at what cost, and what the sales team receives at the end of it. It then models the same pipeline with the budget constraint removed, which makes the real trade-off explicit: cost per enriched lead against depth of data.</p>
+        <p class="ctx">This one sits deliberately between the two halves of my work. It's a marketing artefact, but the thing it describes is a data pipeline.</p>
+        <ul class="chips"><li>Lead enrichment</li><li>Data modelling</li><li>Lead scoring</li><li>Unit economics</li><li>API orchestration</li></ul>
+        <div class="links"><a class="btn primary" href="https://khosisiphugu98.github.io/seneca-enrichment-pipeline/" target="_blank" rel="noopener">View live <span class="ar">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="growth">
+      <a class="media" href="https://khosisiphugu98.github.io/Recall/" target="_blank" rel="noopener">
+        <span class="badge live">Live</span>
+        <img loading="lazy" src="assets/recall.jpg" alt="Recall Growth Strategy 2026 executive dashboard showing funding, active users, target and market-size tiles.">
+      </a>
+      <div class="body">
+        <div class="kicker"><span>Growth strategy</span><span class="sep">·</span><span>GTM</span></div>
+        <h3>Recall — Growth Strategy 2026</h3>
+        <p class="summary">A go-to-market plan to take an AI startup from 400K to 10M users.</p>
+        <p class="ctx">Recall is an AI "second brain" product — pre-seed funded, with real traction and a crowded competitive set. This is the full twelve-month strategy: brand positioning against the incumbents, competitive intelligence, channel strategy including programmatic SEO at scale, an implementation timeline, and the metrics each phase gets judged on.</p>
+        <p class="ctx">It costs the same strategy at two very different budgets — <strong>$3K/month and $30K/month</strong> — because the honest answer to "what would you do with more money" should be a plan, not a bigger number. Built as a navigable dashboard so a reader can go straight to the section they're sceptical about.</p>
+        <ul class="chips"><li>GTM strategy</li><li>Brand positioning</li><li>Competitive analysis</li><li>Budget scenarios</li><li>Programmatic SEO</li><li>Community growth</li></ul>
+        <div class="links"><a class="btn primary" href="https://khosisiphugu98.github.io/Recall/" target="_blank" rel="noopener">View live <span class="ar">↗</span></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="growth">
+      <a class="media" href="https://khosisiphugu98.github.io/sunnysidedentalstudio/" target="_blank" rel="noopener">
+        <span class="badge live">Live</span>
+        <img loading="lazy" src="assets/sunnyside.jpg" alt="Sunnyside Dental Studio digital strategy site — 'The Digital Practice Opportunity' section with phased navigation.">
+      </a>
+      <div class="body">
+        <div class="kicker"><span>Growth strategy</span><span class="sep">·</span><span>Client work</span></div>
+        <h3>Sunnyside Dental Studio — 90-Day Growth Plan</h3>
+        <p class="summary">Local growth for a practice with no in-house marketer.</p>
+        <p class="ctx">A 90-day digital roadmap for a South African dental practice: website modernisation, Google Business Profile optimisation, local SEO, GA4 instrumentation, and an automated email/SMS review-generation system — phased across foundations → visibility → conversion so the client can see what happens when.</p>
+        <p class="ctx">It also handles the constraint most marketing templates ignore. <strong>POPIA</strong> (South Africa's data-protection act) and <strong>HPCSA</strong> rules limit how a healthcare provider here is allowed to advertise and solicit patient reviews, so the plan is built inside those limits rather than apologising for them afterwards.</p>
+        <ul class="chips"><li>Local SEO</li><li>Google Business Profile</li><li>GA4</li><li>Review automation</li><li>POPIA / HPCSA compliance</li></ul>
+        <div class="links"><a class="btn primary" href="https://khosisiphugu98.github.io/sunnysidedentalstudio/" target="_blank" rel="noopener">View live <span class="ar">↗</span></a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════ DATA & AI ══════════════ -->
+<section class="track t-data" id="data" data-track="data">
+  <div class="track-head">
+    <div class="track-tag"><span class="dot"></span>Data &amp; AI Engineering</div>
+    <h2>Turning unstructured public documents into decisions</h2>
+    <p>South Africa publishes a great deal of commercially valuable information as unsearchable PDFs. Both systems here ingest Government Gazette notices, parse them with LLM assistance, and put the result behind a real interface with real auth and real database constraints. Private repositories — described in full below.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-tracks="data">
+      <div class="media">
+        <span class="badge priv">Private</span>
+        <div class="schematic">
+          <div class="sc-lbl">Ingestion pipeline</div>
+          <div class="sc-row"><span class="n">gazettes.africa · discover Legal A / B</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">download + cache PDF</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc">LLM parse → structured notices</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">dedupe · lifecycle · contact enrichment</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc3">PostgreSQL → Streamlit dashboard</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker"><span>Data engineering</span><span class="sep">·</span><span>Python</span></div>
+        <h3>Gauteng Property Watch</h3>
+        <p class="summary">Government Gazette PDFs, turned into a searchable property-opportunity pipeline.</p>
+        <p class="ctx">Sheriff auctions and insolvency notices are published in the South African Government Gazette as unstructured PDFs — legally public, practically unusable. This system discovers new Legal A and Legal B gazettes on a schedule, downloads them, and parses each notice into structured records: <strong>Sales in Execution</strong> (properties heading to auction) and <strong>insolvent estates</strong>, which are the earlier and more valuable signal.</p>
+        <p class="ctx">The hard part isn't the parsing, it's everything after it. The same case reappears across issues in slightly different wording, so it tracks a case lifecycle and de-duplicates within and between gazettes; it enriches trustee and executor contacts; and it cross-references municipal property rolls for valuations. There's a dedicated audit dashboard, because a parser working on documents this inconsistent has to be checkable rather than trusted.</p>
+        <ul class="chips"><li>Python</li><li>Streamlit</li><li>PostgreSQL / Supabase</li><li>OpenAI</li><li>PDF parsing</li><li>BeautifulSoup</li><li>Scheduled ingestion</li></ul>
+        <div class="links"><span class="locked">🔒 Private repository — walkthrough available on request</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="data">
+      <div class="media">
+        <span class="badge priv">Private</span>
+        <div class="schematic">
+          <div class="sc-lbl">Multi-tenant architecture</div>
+          <div class="sc-row"><span class="n acc2">GitHub Actions cron → ingest.py</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">shared gazette data (J187 · J193 · Form 1)</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc">email-OTP auth → per-firm scope</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc3">private favourites · statuses · notes</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">isolated Supabase + host guard</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker"><span>Data engineering</span><span class="sep">·</span><span>Multi-tenant SaaS</span></div>
+        <h3>Estate Notices Watch</h3>
+        <p class="summary">The same ingestion, productised for law firms.</p>
+        <p class="ctx">A commercial spin-off aimed at attorneys rather than property buyers. Same gazette ingestion, narrowed to Administration of Estates and insolvency notices nationally, and reorganised around what a law firm actually needs: <strong>the contact</strong> — executor, trustee or attorney — attached to each notice, searchable per form type (J187, J193, Form 1).</p>
+        <p class="ctx">It's genuinely multi-tenant. The gazette data is shared, but each logged-in firm's favourites, statuses and notes are scoped privately to them behind email-OTP login. Ingestion runs on a GitHub Actions cron rather than an in-app scheduler, because Streamlit Cloud apps sleep when idle and an in-app timer would silently stop. The deployment is deliberately isolated from the original — its own Supabase project, its own budget-capped API key, and a host guard that refuses to boot if it's ever pointed at the wrong database.</p>
+        <ul class="chips"><li>Python</li><li>Streamlit</li><li>Supabase</li><li>Multi-tenancy</li><li>Email OTP auth</li><li>GitHub Actions</li><li>SMTP</li></ul>
+        <div class="links"><span class="locked">🔒 Private repository — walkthrough available on request</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════ PRODUCT ══════════════ -->
+<section class="track t-product" id="product" data-track="product">
+  <div class="track-head">
+    <div class="track-tag"><span class="dot"></span>Product Engineering</div>
+    <h2>Systems with users, money, and a client on the other end</h2>
+    <p>Access control, payments, admin tooling — and the unglamorous parts that decide whether something survives contact with real users: error states, audit logs, deployment runbooks, and staff who need to operate it without calling me.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-tracks="product">
+      <figure class="media" style="margin:0">
+        <span class="badge priv">Private</span>
+        <img loading="lazy" src="assets/fp-expired.jpg" alt="Freedom Park QR system expired-code page: a dark navy screen reading 'This QR Code Has Expired' with a link back to the museum site.">
+        <figcaption>The expired-code page — the state most QR systems never design for.</figcaption>
+      </figure>
+      <div class="body">
+        <div class="kicker"><span>Full-stack</span><span class="sep">·</span><span>Client work</span><span class="sep">·</span><span>MVP complete</span></div>
+        <h3>Freedom Park QR System</h3>
+        <p class="summary">Time-limited QR access control and visitor analytics for a national heritage site.</p>
+        <p class="ctx">Built for <strong>Freedom Park</strong>, the national heritage site and museum in Pretoria. A visitor scans a code beside an exhibit and gets the biography content for it — but only inside the window that content is meant to be live. A code printed for a temporary exhibition stops working when the exhibition closes, instead of quietly pointing at a dead page for the next five years.</p>
+        <p class="ctx">A Cloudflare Workers gateway does the lookup, checks the time window, logs the scan and redirects, all at the edge. A Next.js dashboard lets museum staff manage codes, read scan analytics by location and device, and export CSV. The analytics are privacy-preserving by design — no personal identifiers, just enough to answer <em>which exhibits are people actually scanning</em>. A Python batch generator means a thousand codes is the same amount of work as one.</p>
+        <ul class="chips"><li>TypeScript</li><li>Cloudflare Workers</li><li>Next.js</li><li>Supabase / PostgreSQL</li><li>Python</li><li>Vercel</li><li>Edge access control</li></ul>
+        <div class="links"><span class="locked">🔒 Private client repository — walkthrough available on request</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="product">
+      <figure class="media" style="margin:0">
+        <span class="badge priv">Private</span>
+        <img loading="lazy" class="contain" src="assets/booking-admin.jpg" alt="Booking platform admin panel showing total bookings, pending and confirmed counts, monthly revenue, and a table of bookings with statuses and actions.">
+        <figcaption>Admin bookings view — sample data.</figcaption>
+      </figure>
+      <div class="body">
+        <div class="kicker"><span>Full-stack</span><span class="sep">·</span><span>Client work</span><span class="sep">·</span><span>Payments</span></div>
+        <h3>Booking &amp; Payments Platform</h3>
+        <p class="summary">A white-label booking system for South African activity operators.</p>
+        <p class="ctx">One codebase, deployed for more than one business — a children's pony-and-party venue and an equestrian centre. Customers choose activities and a time slot and pay a holding deposit through <strong>Yoco</strong>; the balance is collected on a staged schedule with automated reminders, so the operator stops chasing payments by WhatsApp.</p>
+        <p class="ctx">Behind it: an admin panel for services, pricing, bookings, payments and editable email templates with live preview; a separate guide portal so staff see only their own schedule and can block out time; Google Calendar sync; and minimum-spend and group-size rules enforced at booking time rather than discovered afterwards. Built on Google Apps Script with a Firebase-hosted landing page — chosen because the client already lived inside Google Workspace and was never going to pay for hosting they didn't understand.</p>
+        <ul class="chips"><li>Google Apps Script</li><li>Firebase</li><li>Yoco payments</li><li>Google Calendar API</li><li>clasp</li><li>Transactional email</li></ul>
+        <div class="links"><span class="locked">🔒 Private client repository — walkthrough available on request</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════ AUTOMATION ══════════════ -->
+<section class="track t-auto" id="automation" data-track="auto">
+  <div class="track-head">
+    <div class="track-tag"><span class="dot"></span>Automation &amp; Tooling</div>
+    <h2>Things I built because doing them by hand was worse</h2>
+    <p>Browser automation, scraping, and a job-application pipeline with a hard rule against fabricating answers. These are the projects where the interesting decisions are about constraints rather than features.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card wide" data-tracks="auto product">
+      <figure class="media" style="margin:0">
+        <span class="badge live">Live tool</span>
+        <img loading="lazy" src="assets/resume-optimizer.jpg" alt="AI Resume Optimizer interface: résumé upload controls, a job-description input, keyword count, and export buttons above a rendered résumé.">
+        <figcaption>The optimiser — import a résumé, paste a job description, export an ATS-readable PDF.</figcaption>
+      </figure>
+      <div class="body">
+        <div class="kicker"><span>Automation</span><span class="sep">·</span><span>Browser tooling</span><span class="sep">·</span><span>Open source</span></div>
+        <h3>AI Résumé Optimizer &amp; Autonomous Apply Pipeline</h3>
+        <p class="summary">A résumé tool that runs in the browser, and a bot that will not lie on your behalf.</p>
+        <p class="ctx">The tool takes a résumé and a job description and rewrites one against the other — importing from PDF or DOCX, extracting the keywords that actually carry weight in the posting, highlighting what changed so you can see the edit rather than trust it, and exporting an ATS-readable PDF. There's no account to create: it runs in the page, and the OpenAI key is kept server-side behind a Cloudflare Worker proxy with the client script pinned by subresource integrity.</p>
+        <p class="ctx">Attached to it is an autonomous application pipeline — it discovers roles, scores fit, tailors the résumé through the optimiser, and applies on LinkedIn and on off-LinkedIn ATS platforms. Its governing rule is <strong>"skip, don't guess."</strong> When a form asks something that can't be answered truthfully from the master profile — <em>years of experience with SQL, do you require visa sponsorship</em> — the bot parks that application along with the exact question that stopped it, and moves on. Fabricating answers on an employment application is how offers get rescinded; the constraint is the design, not a limitation of it.</p>
+        <ul class="chips"><li>JavaScript</li><li>Playwright</li><li>Cloudflare Workers</li><li>OpenAI</li><li>pdf.js</li><li>Subresource integrity</li><li>End-to-end tests</li></ul>
+        <div class="links">
+          <a class="btn primary" href="https://khosisiphugu98.github.io/ai-resume-optimizer/" target="_blank" rel="noopener">Try it live <span class="ar">↗</span></a>
+          <a class="btn" href="https://github.com/khosisiphugu98/ai-resume-optimizer" target="_blank" rel="noopener">View code <span class="ar">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-tracks="auto data">
+      <div class="media">
+        <span class="badge priv">Private</span>
+        <div class="schematic">
+          <div class="sc-lbl">Scrape &amp; reply loop</div>
+          <div class="sc-row"><span class="n">keyword · author · recency filters</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc2">Playwright over rotating Nitter pool</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">dedupe against prior runs</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n acc3">reply drafting queue</span></div>
+          <div class="sc-row"><span class="sc-arrow">↓</span></div>
+          <div class="sc-row"><span class="n">Streamlit control panel + analytics</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker"><span>Automation</span><span class="sep">·</span><span>Python</span></div>
+        <h3>X / Twitter Scraper &amp; Reply Automation</h3>
+        <p class="summary">Small-scale social research after the API pricing stopped making sense.</p>
+        <p class="ctx">A Streamlit control panel over a Playwright scraper that collects posts by keyword, author and recency. It rotates across a pool of Nitter instances so one instance going down doesn't kill a run, de-duplicates against everything already collected, and has an interrupt key to stop a long scrape cleanly mid-run instead of losing the batch.</p>
+        <p class="ctx">Two further modules sit on top: one drafts and queues replies for review, and one reports on what was collected. Built for research volumes, not for spam — the reply module queues rather than fires.</p>
+        <ul class="chips"><li>Python</li><li>Playwright</li><li>Streamlit</li><li>pandas</li><li>Resilient scraping</li></ul>
+        <div class="links"><span class="locked">🔒 Private repository — walkthrough available on request</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<p class="empty" id="empty">No projects in that discipline yet.</p>
+
+</main>
+
+<section class="about wrap" id="contact">
+  <div class="about-grid">
+    <div>
+      <h2>How I work</h2>
+      <p>I came into this through marketing data — campaign trafficking, attribution, and the analysis that sits under a budget decision. The engineering grew out of that, because the answer to most marketing questions turned out to be a pipeline nobody had built yet.</p>
+      <p>That's why the range here is wide on purpose. I'm equally comfortable arguing a channel strategy to a founder and debugging why a PDF parser drops every third notice — and I think the people who can do both are unusually useful to have around.</p>
+      <p>If a project above is private and you'd like to see it properly, ask. I'll walk you through the code and the decisions behind it.</p>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <p>Open to growth, data, and product roles — and to the ones that sit awkwardly between them.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:mksiphugu@gmail.com"><span class="k">Email</span><span>mksiphugu@gmail.com&nbsp;↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/khosi-siphugu-897567233/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span>khosi-siphugu&nbsp;↗</span></a></li>
+        <li><a href="https://github.com/khosisiphugu98" target="_blank" rel="noopener"><span class="k">GitHub</span><span>@khosisiphugu98&nbsp;↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Khosi Siphugu</span>
+  <span>Built as a single hand-written page — no framework, no build step.</span>
+</footer>
+
+<script>
+(function(){
+  var pills    = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  var cards    = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.track'));
+  var empty    = document.getElementById('empty');
+
+  function apply(filter){
+    var shown = 0;
+
+    cards.forEach(function(card){
+      var tracks = (card.getAttribute('data-tracks') || '').split(/\s+/);
+      var match  = filter === 'all' || tracks.indexOf(filter) !== -1;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+
+    // A section header with nothing under it is noise — hide it too.
+    sections.forEach(function(section){
+      var visible = section.querySelectorAll('.card:not([hidden])').length;
+      section.hidden = visible === 0;
+    });
+
+    empty.style.display = shown === 0 ? 'block' : 'none';
+
+    pills.forEach(function(p){
+      p.setAttribute('aria-pressed', String(p.getAttribute('data-filter') === filter));
+    });
+  }
+
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      apply(pill.getAttribute('data-filter'));
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
